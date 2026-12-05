@@ -1,0 +1,67 @@
+/* ---------- Typography ---------- */
+:root {
+  --main-width: 1000px;  /* PaperMod default is 720px; applies to home, lists and posts */
+  --nav-width: 1100px;
+  --callout-accent: #3f9a80;
+  --callout-bg: rgba(120, 192, 168, .12);
+}
+/* PaperMod sets <html data-theme="dark|light"> (auto mode resolves it from the OS setting) */
+:root[data-theme="dark"] { --callout-accent: #78c0a8; --callout-bg: rgba(120, 192, 168, .10); }
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-feature-settings: "cv11", "ss01";
+}
+code, pre, .post-content code, .post-content pre code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.post-content { font-size: 17px; line-height: 1.8; }
+.post-content p, .post-content li { margin-bottom: 1.1em; }
+.post-content h2 { margin-top: 2.2em; }
+.post-content h3 { margin-top: 1.8em; }
+
+/* ---------- Callouts (> quote) ---------- */
+.post-content blockquote {
+  margin: 1.5em 0;
+  padding: .9em 1.2em;
+  border-inline-start: 4px solid var(--callout-accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--callout-bg);
+  color: var(--content);
+  font-style: normal;
+}
+.post-content blockquote p { margin: 0; }
+.post-content blockquote p + p { margin-top: .6em; }
+
+/* ---------- Home intro ---------- */
+.home-info .entry-content { line-height: 1.7; }
+.home-info .avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  margin-bottom: 12px; display: block;
+}
+
+/* ---------- Images ---------- */
+/* Covers: full column width; very tall (square) covers capped to the viewport */
+.entry-cover img {
+  width: 100%;
+  height: auto;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: var(--radius);
+}
+/* In-post images: use the full column when the image is big enough */
+.post-content img {
+  max-width: 100%;
+  height: auto;
+  margin: 1.5em auto;
+  border-radius: var(--radius);
+}
+
+/* ---------- Mermaid diagrams ---------- */
+.post-content pre.mermaid {
+  background: transparent;
+  text-align: center;
+  padding: 1em 0;
+  white-space: pre;
+}
+.post-content pre.mermaid svg { max-width: 100%; height: auto; }

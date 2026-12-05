@@ -1,0 +1,58 @@
+# Builds the Hugo site and publishes it to GitHub Pages on every push to main.
+# Watch runs in the repo's "Actions" tab. A failed build leaves the live site untouched.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}        # adds a "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read               # read the repo
+  pages: write                 # publish to Pages
+  id-token: write              # prove to Pages that this run is from this repo
+
+concurrency:                   # never run two deploys at once
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.171.0    # keep in sync with `hugo version` on your laptop
+    steps:
+      - name: Check out source (with the PaperMod theme submodule)
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Install Hugo
+        run: |
+          curl -sSL -o hugo.tar.gz "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          tar -xzf hugo.tar.gz hugo
+          sudo mv hugo /usr/local/bin/hugo
+          hugo version
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build site
+        run: hugo --gc --minify
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
