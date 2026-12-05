@@ -1,15 +1,15 @@
 ---
 title: "Resource Management in Kubernetes Cluster: Sizing a Kubernetes Cluster"
 date: 2023-06-18T03:01:45+05:30
-description: "Sizing a Kubernetes cluster with an example"
+description: "A worked example of sizing a GKE cluster: the scalability envelope, node size, maximum nodes, pods per node and the CIDR ranges you need. Part 1 of the resource management series."
 tags: ["kubernetes", "resource-management", "gke"]
 categories: ["Platform"]
 series: ["Resource Management in Kubernetes Cluster"]
 aliases: ["/posts/resource-mangement-in-kubernetes-clustersizing-a-kubernetes-cluster/"]
 ShowToc: true
 cover:
-  image: "/img/hypercube.png"
-  alt: "The Kubernetes scalability envelope, based on http://www.gregegan.net/APPLETS/29/29.html"
+  image: "/img/covers/k8s-rm-sizing.png"
+  alt: "Four Kubernetes nodes filled with pods up to a capacity line"
 ---
 
 # Introduction
@@ -18,7 +18,7 @@ When sizing a Google Kubernetes Engine (GKE) cluster, several factors come into 
 
 Scalability of a Kubernetes cluster is not one dimensional but a combination of a lot of components. When considering the scalability of a Kubernetes cluster, a better way to think about scalability is that within all possible configurations of the cluster there is a cube which wraps an envelope of those configurations which will offer you good stability and performance and as long as you are within that envelope essentially meaning within the limits of scalability on multiple dimensions you are safe and you can say that you are within the scalability limits.
 
-![Scalability envelope](/img/kubernetes_scalability_envelope.jpg#center)
+![The Kubernetes scalability envelope across multiple dimensions](/img/kubernetes_scalability_envelope.webp#center)
 
 However, it’s important to note that the dimensions that describe the configurations of the cube are not independent. This means that moving further in any one dimension may contract the viable space in the other dimensions. In practical terms, this means that increasing scalability in one area may come at the cost of reduced scalability in another area.
 

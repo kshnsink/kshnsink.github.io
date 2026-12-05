@@ -1,16 +1,18 @@
 ---
 title: "Extend CIDR"
 date: 2023-03-19T16:18:53+05:30
-description: "Guide to extend CIDR Range in the existing GKE cluster"
+description: "Running out of pod IPs in a GKE cluster? How to add a discontiguous multi-Pod CIDR range to an existing VPC-native cluster without rebuilding it."
 tags: ["kubernetes", "gke", "networking"]
 categories: ["Platform"]
 ShowToc: false
 cover:
-  image: "/img/multi-pod-cidr.svg"
-  alt: "Post image"
+  image: "/img/covers/extend-cidr.png"
+  alt: "A VPC with node, pod and service CIDR ranges, plus an additional pod range"
 ---
 
 A [VPC native cluster](https://cloud.google.com/kubernetes-engine/docs/concepts/alias-ips) uses three unique subnet ranges to allocate IPs to Nodes, Pods and Services.
+
+![Cluster with a default Pod CIDR and an additional Pod CIDR range on new node pools](/img/multi-pod-cidr.svg)
 
 Primary subnet IP address is used for Nodes. Node IP provides connectivity from control components like kube-proxy and kubelet to the Kubernetes API server. Node IP is the node’s connection to the rest of the cluster.
 

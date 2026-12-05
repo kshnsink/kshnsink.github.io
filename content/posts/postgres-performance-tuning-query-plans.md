@@ -1,22 +1,22 @@
 ---
 title: "Postgres Performance Tuning Manual: Query Plans"
 date: 2023-03-26T03:40:00+05:30
-description: "Is Postgres slowing down on you? Here's how to identify areas of improvement using query plans"
+description: "Is Postgres slowing down? How the query planner works, and how to read EXPLAIN ANALYZE output to find what's actually slow."
 tags: ["postgres", "performance", "query-plans"]
 categories: ["Databases"]
 series: ["Postgres Performance Tuning Manual"]
 aliases: ["/posts/postgres-performance-tuning-manualquery-plans/"]
 ShowToc: true
 cover:
-  image: "/img/elephant-postgres.jpg"
-  alt: ""
+  image: "/img/covers/pg-query-plans.png"
+  alt: "A Postgres query plan tree with a slow sequential scan highlighted"
 ---
 
 Postgres is one of the most widely used open source databases in the world. At GOJEK, a lot of our products depend on Postgres as well. A lot of major companies use Postgres as their main database however when you’re building and operating at scale, the volume of data passing through the pipelines can slow down the most efficient systems.
 
 To optimise things in order to enhace performace, we can target the brain of the database whhich is *optimizer*. Optimizer interprets queries and determines the fastest method of execution. A single query optimization technique can increase database performance drastically.
 
-![postgres query lifecycle](/img/postgres-query-lifecycle.png)
+![Postgres query lifecycle: parser, rewriter, planner and executor](/img/postgres-query-lifecycle.png)
 
 This post outlines how to analyse Postgres performance using tools such as EXPLAIN and ANALYZE (which Postgres provides).
 

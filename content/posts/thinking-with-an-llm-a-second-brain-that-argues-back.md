@@ -31,7 +31,7 @@ The default way to use an LLM is like an oracle, you ask and it answers. Useful,
 
 What I do now borrows Karpathy's idea. I still decide what goes in (design docs, meeting notes, data exports, reviews I've written), but the LLM does the upkeep. It files the source, updates whichever pages it affects, links related things together, rewrites the "current state" of a page when facts change, and tells me what's gone stale. I read all of it in Obsidian and do the thinking part myself.
 
-![My work vault in Obsidian's graph view, labels hidden](/img/obsidian-graph.png)
+![My work vault in Obsidian's graph view, labels hidden](/img/obsidian-graph.webp)
 *My work vault in Obsidian's graph view (labels hidden, coloured by page type)*
 
 The closest analogy I have is a librarian. Not the smartest person in the building, quite literal at times, but tireless at exactly the boring work which killed every system I built before.

@@ -23,6 +23,10 @@ enableEmoji = true
   description = "Kishan Sharma writes about engineering management, platform engineering and building with AI."
   keywords = ["Kishan Sharma", "Engineering Management", "Platform Engineering", "Kubernetes", "Postgres", "AI"]
   images = ["img/og-default.png"] # default social share card
+  # Analytics + search consoles: fill these in to switch them on (see README)
+  goatcounter = "kishansharma"  # GoatCounter code -> kishansharma.goatcounter.com
+  googleSiteVerification = ""   # only if not verifying Google via DNS
+  bingSiteVerification = ""     # only if not importing from Google Search Console
   defaultTheme = "auto"
   ShowReadingTime = true
   ShowPostNavLinks = true
@@ -101,3 +105,18 @@ I write about **engineering management**, **platform engineering** and **buildin
     noClasses = false
   [markup.goldmark.renderer]
     unsafe = true
+
+# "Related posts" ranking (used by layouts/_partials/extend_post_content.html)
+[related]
+  includeNewer = true
+  threshold = 60
+  toLower = true
+  [[related.indices]]
+    name = "series"
+    weight = 150
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "categories"
+    weight = 40

@@ -1,13 +1,13 @@
 ---
 title: "Kubernetes Prometheus Monitoring"
 date: 2023-04-25T20:12:42+05:30
-description: "Using Prometheus to monitor kubernetes cluster"
+description: "Setting up Prometheus monitoring for a Kubernetes cluster with the kube-prometheus stack: what gets deployed, and how pods, nodes and services are scraped."
 tags: ["kubernetes", "monitoring", "prometheus"]
 categories: ["Platform"]
 ShowToc: true
 cover:
-  image: "/img/prometheus-kubernetes-monitoring.png"
-  alt: ""
+  image: "/img/covers/kubernetes-prometheus-monitoring.png"
+  alt: "Metric lines crossing an alert threshold on a dashboard"
 ---
 
 ## Monitoring Kubernetes cluster with Prometheus

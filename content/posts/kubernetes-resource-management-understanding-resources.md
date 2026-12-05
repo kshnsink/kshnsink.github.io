@@ -1,18 +1,20 @@
 ---
 title: "Resource Management in Kubernetes Cluster: Understanding Resources"
 date: 2023-05-13T03:55:38+05:30
-description: "Understanding Kubernetes resources and Quality of Service classes"
+description: "CPU and memory requests and limits in Kubernetes, and how they decide a pod's QoS class: Guaranteed, Burstable or BestEffort. Part 3 of the resource management series."
 tags: ["kubernetes", "resource-management"]
 categories: ["Platform"]
 series: ["Resource Management in Kubernetes Cluster"]
 aliases: ["/posts/resource-mangement-in-kubernetes-clusterunderstanding-resources/"]
 ShowToc: true
 cover:
-  image: "/img/resource_management_cover.png"
-  alt: ""
+  image: "/img/covers/k8s-rm-resources.png"
+  alt: "Guaranteed, Burstable and BestEffort QoS classes shown as resource boxes"
 ---
 
 Kubernetes is a container orchestration platform that allows you to manage and automate the deployment, scaling and management of containerised application. In this post we will look into the resource management in Kubernetes which involves allocating resources such as CPU, memory to the containers running in a cluster
+
+![Burstable, Guaranteed and BestEffort QoS classes compared by request and limit](/img/resource_management_cover.webp)
 
 # Understanding Resource
 
@@ -51,7 +53,7 @@ Kubernetes has 3 QoS classes *Guaranteed*, *Burstable*, or *BestEffort* defined.
 
 When containers Limits(CPU and Memory) matches requests(CPU and memory). This essentially means that control plane kills this Pod if it exceeds the specified limits.
 
-![guaranteed](/img/guaranteed_qos_class.jpg#center)
+![Guaranteed QoS class: requests equal limits](/img/guaranteed_qos_class.jpg#center)
 
 > Note: If a Container specifies its own memory limit, but does not specify a memory request, Kubernetes automatically assigns a memory request that matches the limit. Similarly, if a Container specifies its own CPU limit, but does not specify a CPU request, Kubernetes automatically assigns a CPU request that matches the limit.
 
@@ -76,7 +78,7 @@ status:
 
 When containers Limits is higher than Requests. Kubernetes allows burstable pods upto their limit if capacity is available in the node. If the pod uses more resources than the request and there’s not enough resource available in the node, the pod gets terminated.
 
-![burstable](/img/burstable_qos_class.jpg#center)
+![Burstable QoS class: requests lower than limits](/img/burstable_qos_class.jpg#center)
 
 ```yaml
 kubectl get po qos-pod-burstable -o yaml
@@ -99,7 +101,7 @@ status:
 
 When containers doesn’t specify any resource request or limits. In this situation pods are allowed to use whatever resource is available on the node but it will be the first one to be killed when the cluster needs to make room for higher(Burstable/Guaranteed) QoS pods.
 
-![best-effort](/img/besteffort_qos_class.jpg#center)
+![BestEffort QoS class: no requests or limits](/img/besteffort_qos_class.jpg#center)
 
 ## What should you do?
 

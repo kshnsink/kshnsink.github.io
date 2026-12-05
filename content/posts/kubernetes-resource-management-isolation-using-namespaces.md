@@ -1,20 +1,22 @@
 ---
 title: "Resource Management in Kubernetes Cluster: Isolation Using Namespaces"
 date: 2023-05-29T09:55:51+05:30
-description: "Understanding Isolation using Namespaces in Kubernetes"
+description: "Using Kubernetes namespaces as virtual clusters: isolation with ResourceQuota, LimitRange and RBAC, with YAML examples. Part 2 of the resource management series."
 tags: ["kubernetes", "resource-management"]
 categories: ["Platform"]
 series: ["Resource Management in Kubernetes Cluster"]
 aliases: ["/posts/resource-management-in-kubernetes-clusterisolation-using-namespaces/", "/posts/resource-mangement-in-kubernetes-clusterisolation-using-namespaces/"]
 ShowToc: true
 cover:
-  image: "/img/isolation_using_namespace.png"
-  alt: ""
+  image: "/img/covers/k8s-rm-namespaces.png"
+  alt: "A cluster split into test, dev and prod namespaces, each with a quota"
 ---
 
 # Isolation using Namespaces
 
 In Kubernetes, namespaces are a way to create virtual clusters within a physical cluster, providing resource isolation and segregation. Think of it like kernel namespace which is a feature to isolate resources from each other. Analogous to a physical world example, think of it like a store in a shopping mall which has its own physical piece of land, electricity bill, water bill, interior design in a shared shopping complex. The shopping complex is our cluster and the store is a namespace within the cluster. A namespace is a logical boundary that allows you to divide cluster resources and create separate environments for different applications, teams, or projects.
+
+![A Kubernetes node split into test, dev and prod namespaces](/img/isolation_using_namespace.webp)
 
 ## How Namespaces create Isolation?
 
@@ -87,7 +89,7 @@ spec:
         cpu: "10"
 ```
 
-![ ](/img/kubernetes_resource_quota_limit_range.png)
+![ResourceQuota applies to a whole namespace; LimitRange applies to each pod and container](/img/kubernetes_resource_quota_limit_range.webp)
 
 ### Access Control
 

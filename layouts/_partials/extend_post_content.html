@@ -1,0 +1,17 @@
+{{- /* "Related posts" under each post: same series first, then shared tags/categories. */ -}}
+{{- if and (eq .Section "posts") (not .Params.hideRelated) }}
+{{- $related := .Site.RegularPages.Related . | first 3 }}
+{{- with $related }}
+<aside class="related-posts">
+  <h2>Related posts</h2>
+  <ul>
+    {{- range . }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <span class="related-meta">{{ .Date | time.Format ":date_medium" }} · {{ .ReadingTime }} min</span>
+    </li>
+    {{- end }}
+  </ul>
+</aside>
+{{- end }}
+{{- end }}

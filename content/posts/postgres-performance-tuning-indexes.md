@@ -1,15 +1,15 @@
 ---
 title: "Postgres Performance Tuning Manual: Indexes"
 date: 2023-03-26T03:41:00+05:30
-description: "How to modify and improve query times in Postgres with the help of\u00a0indexes."
+description: "Speeding up slow Postgres queries with indexes: reading EXPLAIN ANALYZE, B-tree and multi-column indexes, partial indexes, and when an index won't help."
 tags: ["postgres", "performance", "indexes"]
 categories: ["Databases"]
 series: ["Postgres Performance Tuning Manual"]
 aliases: ["/posts/postgres-performance-tuning-manualindexes/"]
 ShowToc: true
 cover:
-  image: "/img/postgres-index-cover.jpg"
-  alt: ""
+  image: "/img/covers/pg-indexes.png"
+  alt: "A database next to a B-tree index"
 ---
 
 In this post, we look at how to overcome slow queries by analysing them with `Explain` and `Analyze`, and using indexes to modify and enhance the query timings.
@@ -35,7 +35,7 @@ A unique index is an index used to enforce uniqueness of a column’s value or t
 
 We require maximum performance with no duplicate data. Which is the better approach? Primary key, unique constraint or unique index?
 
-![ ](/img/postgres-index-thinking.jpeg)
+![Thinking about which index a query needs](/img/postgres-index-thinking.webp)
 
 #### Solution
 

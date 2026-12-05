@@ -1,13 +1,13 @@
 ---
 title: "Intro to Gateway API"
 date: 2023-04-09T12:38:00+05:30
-description: "Gateway API in Kubernetes"
+description: "What Kubernetes Gateway API adds over Ingress: role-oriented resources, header matching, traffic splitting, mirroring and gRPC routing."
 tags: ["kubernetes", "gke", "gateway-api", "ingress", "networking"]
 categories: ["Platform"]
 ShowToc: true
 cover:
-  image: "/img/gateway_01.png"
-  alt: ""
+  image: "/img/covers/intro-to-gateway-api.png"
+  alt: "A Gateway routing to HTTPRoutes and a GRPCRoute, each backed by services"
 ---
 
 ## Ingress vs Gateway API
@@ -19,6 +19,8 @@ cover:
 - TLS termination
 - Routing to service:port
 - For many different load balancer implementations
+
+![Gateway API resource model: GatewayClass, Gateway and Routes owned by different roles](/img/gateway_01.webp)
 
 ### Gateway adds
 
@@ -38,7 +40,7 @@ Gateway controller manage the network infrastructure on behalf of Gateway resour
 
 Then comes the route resources. Gateway and the HTTP route resources do what the ingress resource does as a single resource. This separation allows different roles to deploy and own that resource. It allows a cluster administrator to mange the Gateway and the policies attached to that Gateway, while individual development teams manage the routing to their application on their own.
 
-![roles](/img/gateway_02.png)
+![Gateway API roles: infrastructure provider, cluster operator and application developer](/img/gateway_02.png)
 
 ## Roles involved
 

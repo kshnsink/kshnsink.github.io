@@ -1,7 +1,7 @@
 ---
 title: "Migrating 250 Applications to GoCloud: Overcoming Engineering & Operational Challenges"
 date: 2025-03-07T21:58:12+05:30
-description: "Journey of moving away from outdated Kubernetes cluster to stable version"
+description: "How we moved ~250 applications off ~127 outdated Kubernetes clusters onto one multi-tenant platform with zero downtime: the engineering and the people side."
 tags: ["kubernetes", "migration", "software-lifecycle"]
 categories: ["Platform", "Engineering Management"]
 aliases: ["/posts/moving-out-of-snowflake/"]
