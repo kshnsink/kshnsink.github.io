@@ -20,7 +20,7 @@ enableEmoji = true
 [params]
   env = "production"
   author = "Kishan Sharma"
-  description = "Kishan Sharma writes about platform engineering, engineering management and building with AI."
+  description = "Kishan Sharma writes about engineering management, platform engineering and building with AI."
   keywords = ["Kishan Sharma", "Engineering Management", "Platform Engineering", "Kubernetes", "Postgres", "AI"]
   images = ["img/og-default.png"] # default social share card
   defaultTheme = "auto"
@@ -33,6 +33,13 @@ enableEmoji = true
   ShowToc = true
   TocOpen = false
 
+  [params.assets]
+    favicon = "favicon.ico"
+    favicon16x16 = "favicon-16x16.png"
+    favicon32x32 = "favicon-32x32.png"
+    apple_touch_icon = "apple-touch-icon.png"
+    safari_pinned_tab = "favicon.svg"
+
   [params.label]
     text = "Kishan Sharma"
     icon = "img/avatar.svg"
@@ -41,9 +48,9 @@ enableEmoji = true
   [params.homeInfoParams]
     Title = "Hi, I'm Kishan 👋"
     Content = """
-Engineering Manager at Pratilipi. Before that, I built and ran Kubernetes platforms at GOTO (Gojek).
+Engineering Manager at Pratilipi. Before that I was at GOTO (Gojek), working on both product engineering (driver incentives, allocation, transport) and platform engineering (Kubernetes at scale).
 
-I write about **platform engineering**, **engineering management** and **building with AI**. More [about me](/about/).
+I write about **engineering management**, **platform engineering** and **building with AI**. More [about me](/about/).
 """
 
   [[params.socialIcons]]
